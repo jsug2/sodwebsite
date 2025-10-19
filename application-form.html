@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sodi Vocational Training Center - Application Form</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #2c3e50;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .header img {
+            max-width: 150px;
+            margin-bottom: 15px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: #f9f9f9;
+        }
+
+        .section-title {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #34495e;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        textarea {
+            height: 80px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .btn {
+            background: #3498db;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+        }
+
+        .btn-submit {
+            background: #27ae60;
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+        }
+
+        .btn-submit:hover {
+            background: #219a52;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Sodi Vocational Training Center</h1>
+            <h2>Student Application Form</h2>
+        </div>
+
+        <div id="successMessage" class="success-message hidden">
+            Application submitted successfully! We will contact you soon.
+        </div>
+
+        <form id="applicationForm">
+            <!-- Personal Information -->
+            <div class="form-section">
+                <h3 class="section-title">Personal Information</h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                        <div class="error" id="firstNameError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lastName">Last Name *</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                        <div class="error" id="lastNameError"></div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dateOfBirth">Date of Birth *</label>
+                        <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+                        <div class="error" id="dateOfBirthError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="gender">Gender *</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <div class="error" id="genderError"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="nationalId">National ID Number</label>
+                    <input type="text" id="nationalId" name="nationalId">
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="form-section">
+                <h3 class="section-title">Contact Information</h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                        <div class="error" id="phoneError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address *</label>
+                    <textarea id="address" name="address" required></textarea>
+                    <div class="error" id="addressError"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City *</label>
+                        <input type="text" id="city" name="city" required>
+                        <div class="error" id="cityError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="postalCode">Postal Code</label>
+                        <input type="text" id="postalCode" name="postalCode">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency Contact -->
+            <div class="form-section">
+                <h3 class="section-title">Emergency Contact</h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="emergencyContactName">Emergency Contact Name *</label>
+                        <input type="text" id="emergencyContactName" name="emergencyContactName" required>
+                        <div class="error" id="emergencyContactNameError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="emergencyContactPhone">Emergency Contact Phone *</label>
+                        <input type="tel" id="emergencyContactPhone" name="emergencyContactPhone" required>
+                        <div class="error" id="emergencyContactPhoneError"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guardian Information -->
+            <div class="form-section">
+                <h3 class="section-title">Guardian Information (if applicable)</h3>
+                
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="hasGuardian" name="hasGuardian">
+                        <label for="hasGuardian">I have a guardian/parent to include</label>
+                    </div>
+                </div>
+
+                <div id="guardianInfo" class="hidden">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="guardianName">Guardian Name</label>
+                            <input type="text" id="guardianName" name="guardianName">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="guardianRelationship">Relationship</label>
+                            <select id="guardianRelationship" name="guardianRelationship">
+                                <option value="">Select Relationship</option>
+                                <option value="Father">Father</option>
+                                <option value="Mother">Mother</option>
+                                <option value="Brother">Brother</option>
+                                <option value="Sister">Sister</option>
+                                <option value="Uncle">Uncle</option>
+                                <option value="Aunt">Aunt</option>
+                                <option value="Grandfather">Grandfather</option>
+                                <option value="Grandmother">Grandmother</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="guardianPhone">Guardian Phone</label>
+                            <input type="tel" id="guardianPhone" name="guardianPhone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="guardianOccupation">Occupation</label>
+                            <input type="text" id="guardianOccupation" name="guardianOccupation">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Educational Background -->
+            <div class="form-section">
+                <h3 class="section-title">Educational Background</h3>
+                <div id="educationEntries">
+                    <div class="education-entry">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="institutionName">Institution Name *</label>
+                                <input type="text" name="institutionName[]" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="qualification">Qualification *</label>
+                                <input type="text" name="qualification[]" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="yearCompleted">Year Completed</label>
+                            <input type="number" name="yearCompleted[]" min="1950" max="2030">
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="button" id="addEducation" class="btn">+ Add Another Education</button>
+            </div>
+
+            <!-- Course Application -->
+            <div class="form-section">
+                <h3 class="section-title">Course Application</h3>
+                
+                <div class="form-group">
+                    <label for="courseId">Select Desired Course *</label>
+                    <select id="courseId" name="courseId" required>
+                        <option value="">Loading courses...</option>
+                    </select>
+                    <div class="error" id="courseIdError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="intakePeriod">Preferred Intake Period *</label>
+                    <select id="intakePeriod" name="intakePeriod" required>
+                        <option value="">Select Intake Period</option>
+                        <option value="January 2025">January 2025</option>
+                        <option value="April 2025">April 2025</option>
+                        <option value="July 2025">July 2025</option>
+                        <option value="October 2025">October 2025</option>
+                    </select>
+                    <div class="error" id="intakePeriodError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="priorExperience">Prior Experience (if any)</label>
+                    <textarea id="priorExperience" name="priorExperience" placeholder="Describe any relevant experience you have..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="motivationStatement">Motivation Statement *</label>
+                    <textarea id="motivationStatement" name="motivationStatement" required placeholder="Why do you want to join this course? What are your career goals?"></textarea>
+                    <div class="error" id="motivationStatementError"></div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-submit">Submit Application</button>
+        </form>
+    </div>
+
+    <script src="form-handler.js"></script>
+</body>
+</html>
